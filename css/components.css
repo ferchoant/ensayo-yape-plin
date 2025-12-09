@@ -91,47 +91,10 @@
 }
 
 .solution-content.open {
-    max-height: 200px;
+    max-height: 500px;
     opacity: 1;
 }
 
-/* --- AI TOOLS COMPONENTS --- */
-.ai-gradient-text {
-    background: linear-gradient(to right, #4f46e5, #9333ea);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.ai-box {
-    background: linear-gradient(135deg, #fdf4ff 0%, #ffffff 100%);
-    border: 1px solid #e9d5ff;
-    /* Purple-200 */
-}
-
-/* --- UPLOAD AREA --- */
-.upload-area {
-    border: 2px dashed var(--color-slate-300);
-    border-radius: var(--border-radius-md);
-    transition: all var(--transition-base);
-    padding: 1.5rem;
-    text-align: center;
-    cursor: pointer;
-}
-
-.upload-area:hover {
-    border-color: var(--color-primary);
-    background-color: #f5f3ff;
-    /* Violet-50 */
-}
-
-.preview-img {
-    max-height: 150px;
-    object-fit: contain;
-    border-radius: var(--border-radius-md);
-    display: none;
-    margin: 0 auto;
-}
 
 /* --- BUTTONS (complemento a Tailwind) --- */
 button {

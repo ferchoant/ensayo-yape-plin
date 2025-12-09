@@ -27,8 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.interactionsModule.setupKeyboardNav();
     }
 
-    // Las funciones de IA se cargan bajo demanda cuando el usuario las usa
-
     console.log('✅ Aplicación lista!');
 });
 
@@ -48,26 +46,5 @@ function showAnalysis(key, element) {
 function toggleSolution(id) {
     if (window.interactionsModule) {
         window.interactionsModule.toggleSolution(id);
-    }
-}
-
-// Wrapper para previewImage
-function previewImage(input) {
-    if (window.aiModule) {
-        window.aiModule.previewImage(input);
-    }
-}
-
-// Wrapper para analyzeScam
-function analyzeScam() {
-    if (window.aiModule) {
-        window.aiModule.analyzeScam();
-    }
-}
-
-// Wrapper para draftComplaint
-function draftComplaint() {
-    if (window.aiModule) {
-        window.aiModule.draftComplaint();
     }
 }

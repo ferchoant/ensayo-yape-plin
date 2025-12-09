@@ -52,7 +52,7 @@ let currentChart = null;
 function initBoomChart() {
     const ctx = document.getElementById('boomChart');
     if (!ctx) return;
-    
+
     new Chart(ctx.getContext('2d'), {
         type: 'bar',
         data: {
@@ -88,7 +88,7 @@ function showAnalysis(key, element) {
 
     const data = analysisData[key];
     const container = document.getElementById('analysis-content');
-    
+
     if (!container) return;
 
     // Inject HTML Content
@@ -100,17 +100,104 @@ function showAnalysis(key, element) {
                 <p class="text-slate-600 leading-relaxed">${data.text}</p>
             </div>
             <div class="flex-grow min-h-[250px] bg-slate-50 rounded-xl border border-slate-100 p-4 relative">
-                <div class="chart-container">
+                <div class="chart-container" id="chart-area">
                     <canvas id="analysisChart"></canvas>
                 </div>
             </div>
         </div>
     `;
 
-    // Render Chart
+    // Si es vigilancia, mostrar componente de nodos en lugar del gráfico
+    if (key === 'vigilancia') {
+        const chartArea = document.getElementById('chart-area');
+        chartArea.innerHTML = `
+            <div class="w-full bg-white p-6 rounded-xl border border-slate-200 shadow-md">
+                <h4 class="text-center text-slate-600 font-semibold mb-6 text-xl">
+                    Nodos de Datos Compartidos
+                </h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 text-center mb-6">
+
+                    <!-- Usuario -->
+                    <div class="p-4 bg-gradient-to-br from-violet-50 to-violet-100 rounded-xl border-2 border-violet-200 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        <div class="flex justify-center mb-3">
+                            <img src="assets/icono_usuario.png" alt="Usuario" class="w-12 h-12 object-contain">
+                        </div>
+                        <p class="text-base font-bold text-violet-700 mb-2">Usuario</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            DNI, celular, historial, ubicación, horarios de uso.
+                        </p>
+                    </div>
+
+                    <!-- App Yape/Plin -->
+                    <div class="p-4 bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl border-2 border-indigo-200 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        <div class="flex justify-center mb-3">
+                            <i class="fa-solid fa-mobile-screen-button text-4xl text-indigo-600"></i>
+                        </div>
+                        <p class="text-base font-bold text-indigo-700 mb-2">App<br>(Yape / Plin)</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Montos, contactos, dispositivo, patrones de comportamiento.
+                        </p>
+                    </div>
+
+                    <!-- Banco Emisor -->
+                    <div class="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl border-2 border-blue-200 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        <div class="flex justify-center mb-3">
+                            <img src="assets/icono_banco_emisor.png" alt="Banco Emisor" class="w-12 h-12 object-contain">
+                        </div>
+                        <p class="text-base font-bold text-blue-700 mb-2">Banco Emisor</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Saldo, historial financiero, riesgo, validación de la transacción.
+                        </p>
+                    </div>
+
+                    <!-- Banco Receptor -->
+                    <div class="p-4 bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-xl border-2 border-cyan-200 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        <div class="flex justify-center mb-3">
+                            <i class="fa-solid fa-building-columns text-4xl text-cyan-600"></i>
+                        </div>
+                        <p class="text-base font-bold text-cyan-700 mb-2">Banco Receptor</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Monto recibido, procedencia, perfil del receptor.
+                        </p>
+                    </div>
+
+                    <!-- Estado -->
+                    <div class="p-4 bg-gradient-to-br from-red-50 to-red-100 rounded-xl border-2 border-red-200 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        <div class="flex justify-center mb-3">
+                            <img src="assets/icono_estado.png" alt="Estado" class="w-12 h-12 object-contain">
+                        </div>
+                        <p class="text-base font-bold text-red-700 mb-2">Estado</p>
+                        <p class="text-xs text-slate-500 mb-1 font-semibold text-[10px]">SBS / SUNAT / UIF</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Reportes sospechosos, fiscalización y cruces de datos.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="flex justify-center mt-6 text-slate-500 text-sm font-medium">
+                    <div class="flex flex-wrap items-center gap-2 justify-center">
+                        <span class="text-violet-700 font-bold">Usuario</span>
+                        <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+                        <span class="text-indigo-700 font-bold">App</span>
+                        <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+                        <span class="text-blue-700 font-bold">Banco Emisor</span>
+                        <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+                        <span class="text-cyan-700 font-bold">Banco Receptor</span>
+                        <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+                        <span class="text-red-700 font-bold">Estado</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        return; // No renderizar gráfico, solo mostrar nodos
+    }
+
+    // Render Chart para exclusion y crimen
     const ctx = document.getElementById('analysisChart');
     if (!ctx) return;
-    
+
     let config = {};
 
     if (key === 'exclusion') {
