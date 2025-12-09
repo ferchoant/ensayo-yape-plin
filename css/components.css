@@ -1,0 +1,217 @@
+/* ============================================
+   COMPONENTES - Estilos Modulares
+   Tarjetas, Cards, Acordeones, etc.
+   ============================================ */
+
+/* --- CHART CONTAINERS --- */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+}
+
+@media (min-width: 768px) {
+    .chart-container {
+        height: 350px;
+    }
+}
+
+/* --- INFO CARDS (Análisis Navigation) --- */
+.info-card {
+    transition: all var(--transition-base);
+    border-left: 4px solid transparent;
+    cursor: pointer;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.info-card.active {
+    background-color: #eff6ff;
+    /* Blue-50 */
+    border-left-color: var(--color-info);
+    border-color: #bfdbfe;
+    /* Blue-200 */
+}
+
+/* --- TOGGLE SWITCH --- */
+.toggle-checkbox {
+    position: absolute;
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background-color: white;
+    border: 4px solid var(--color-slate-300);
+    appearance: none;
+    cursor: pointer;
+    left: 0;
+    transition: all var(--transition-base);
+    top: 0;
+}
+
+.toggle-checkbox:checked {
+    right: 0;
+    left: auto;
+    border-color: var(--color-danger);
+}
+
+.toggle-label {
+    display: block;
+    overflow: hidden;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-slate-200);
+    cursor: pointer;
+    transition: background-color var(--transition-base);
+}
+
+.toggle-checkbox:checked+.toggle-label {
+    background-color: var(--color-danger);
+}
+
+/* --- TRUTH REVEAL BLOCK --- */
+.truth-reveal {
+    display: none;
+    animation: slideDown 0.4s ease-out;
+}
+
+/* --- ACCORDION (Soluciones) --- */
+.solution-content {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.solution-content.open {
+    max-height: 200px;
+    opacity: 1;
+}
+
+/* --- AI TOOLS COMPONENTS --- */
+.ai-gradient-text {
+    background: linear-gradient(to right, #4f46e5, #9333ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ai-box {
+    background: linear-gradient(135deg, #fdf4ff 0%, #ffffff 100%);
+    border: 1px solid #e9d5ff;
+    /* Purple-200 */
+}
+
+/* --- UPLOAD AREA --- */
+.upload-area {
+    border: 2px dashed var(--color-slate-300);
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-base);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: var(--color-primary);
+    background-color: #f5f3ff;
+    /* Violet-50 */
+}
+
+.preview-img {
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: var(--border-radius-md);
+    display: none;
+    margin: 0 auto;
+}
+
+/* --- BUTTONS (complemento a Tailwind) --- */
+button {
+    transition: all var(--transition-fast);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* --- INPUTS & TEXTAREAS --- */
+input[type="text"],
+input[type="file"],
+textarea {
+    transition: all var(--transition-fast);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* --- NAVBAR STICKY --- */
+nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* --- SECTION BACKGROUNDS --- */
+section {
+    position: relative;
+}
+
+/* Hero pattern background */
+.hero-pattern-bg {
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.05;
+}
+
+/* --- RESPONSIVE UTILITIES --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}
+
+/* --- ACCESSIBILITY --- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
